@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IRCM speech encryption: listening example</title>
+<style>
+  body { font-family: "Times New Roman", "Liberation Serif", serif; color: #111; max-width: 820px; margin: 2.5em auto; padding: 0 1.2em; line-height: 1.5; }
+  h1 { font-size: 1.5em; font-weight: normal; border-bottom: 1px solid #111; padding-bottom: .3em; }
+  table { border-collapse: collapse; width: 100%; margin: 1.2em 0; }
+  th, td { border-top: 1px solid #bbb; padding: .55em .4em; text-align: left; vertical-align: middle; }
+  th { font-weight: normal; width: 9.5em; }
+  audio { width: 100%; }
+  .note { color: #a01c1c; }
+  img { width: 100%; border: 1px solid #ddd; }
+  code { font-size: .92em; }
+  small { color: #555; }
+</style>
+</head>
+<body>
+<h1>Lossless multi-level speech encryption with the IRCM map: listening example</h1>
+<p>One English sentence from LibriSpeech, encrypted with the nonce-based version of the cipher
+(160-sample frames), then decrypted with the right key and with a key that differs in one parameter by 10<sup>&minus;14</sup>.</p>
+<p class="note">The encrypted and wrong-key files are full-scale noise. Please lower your volume before playing them.</p>
+<table>
+  <tr><th>Original</th><td><audio controls preload="none" src="audio/original.wav"></audio></td></tr>
+  <tr><th>Encrypted</th><td><audio controls preload="none" src="audio/encrypted.wav"></audio></td></tr>
+  <tr><th>Decrypted<br><small>bit-identical to the original</small></th><td><audio controls preload="none" src="audio/decrypted.wav"></audio></td></tr>
+  <tr><th>Wrong key<br><small>&alpha; of one sub-key + 10<sup>&minus;14</sup></small></th><td><audio controls preload="none" src="audio/wrong_key.wav"></audio></td></tr>
+</table>
+<p><img src="audio/demo_spectrogram.png" alt="Waveforms and spectrograms of the original, encrypted, decrypted and wrong-key signals. The decrypted signal equals the original; the encrypted and wrong-key signals are flat noise."></p>
+<p>Sentence: &ldquo;They also found a Martian calendar. The year had been divided into ten more or less equal months, and one of them had been doma&hellip;&rdquo;
+<br>16 kHz, 16-bit, mono, 9.81 s. Encrypted output: same length and format; |correlation| with the original 0.0008, SNR &minus;19.58 dB.</p>
+<p><small>Audio source: utterance 251-136532-0000 of the LibriSpeech corpus, dev-clean set
+(V. Panayotov, G. Chen, D. Povey and S. Khudanpur, &ldquo;Librispeech: an ASR corpus based on public domain audio books,&rdquo;
+ICASSP 2015, doi:10.1109/ICASSP.2015.7178964), licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; converted from FLAC to WAV and encrypted.
+The results in the paper use TIMIT, which may not be redistributed.</small></p>
+</body>
+</html>
